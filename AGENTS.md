@@ -7,7 +7,7 @@ They have different roles:
 
 - `README.md`:
   Geared towards the *user* of the project.
-  What problem does this project adress, why would they care, and how can they benefit.
+  What problem does this project address, why would they care, and how can they benefit.
   For bigger projects, this *cannot* be a full manual, though should include brief installation instructions, early in the document.
 - `SPEC.md`:
   Geared towards the *implementers* of the project, including AI agents.
@@ -73,7 +73,6 @@ Commands should be easily composible and well-behaved (exit conditions, etc.).
 
 If appropriate use a `PROJECTNAME OBJECT VERB MODIFIERS` structure for the CLI.
 
-<!-- nullkomma:agents:start -->
 ## nullkomma
 
 This project's development environment comes from [nullkomma](https://github.com/dataheld/nullkomma).
@@ -96,5 +95,4 @@ Check your work locally, from fastest to strictest:
    and sees only files that Git tracks: `git add` new files first.
 
 Skills for nullkomma itself are in `.agents/skills/nk-*`;
-if they are missing, run `nk generate-files`.
-<!-- nullkomma:agents:end -->
+if they are missing, run `nk link-files`.

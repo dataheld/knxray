@@ -1,6 +1,5 @@
 .claude/
 
-# nullkomma:git:start
 /.quarto/
 **/*.quarto_ipynb
 .quarto/
@@ -20,6 +19,11 @@ result-*
 .direnv/
 /.nullkomma/cloudflare/
 /.nullkomma/gcroots/
+/.agents/skills/nk-audit-output
+/.agents/skills/nk-upgrade
+/_brand
+/_extensions/nkdocs
+/_extensions/nullkomma-brand
 .playwright-mcp/
 /.mcp.json
 /.nvim.lua
@@ -28,4 +32,3 @@ result-*
 /.vscode/settings.json
 /_nullkomma-brand.yml
 /privacy.qmd
-# nullkomma:git:end
