@@ -22,10 +22,10 @@ diff --git a/my-installation.knxproj b/my-installation.knxproj
 index 255ab14..c04674e 100644
 --- a/my-installation.knxproj
 +++ b/my-installation.knxproj
-@@ -153,36 +153,6 @@
-       "number": 1,
+@@ -164,37 +164,6 @@
        "object_size": "1 Bit",
-       "text": "S1.1: Schalten (steigende Flanke)"
+       "text": "S1.1: Schalten (steigende Flanke)",
+       "text_parameter": null
 -    },
 -    "1.1.3/O-3_R-36": {
 -      "channel": "CH-2",
@@ -55,11 +55,23 @@ index 255ab14..c04674e 100644
 -      "name": "Obj_Wert_steigendeFlanke",
 -      "number": 3,
 -      "object_size": "1 Bit",
--      "text": "S1.2: Schalten (steigende Flanke)"
+-      "text": "S1.2: Schalten (steigende Flanke)",
+-      "text_parameter": null
      }
    },
    "devices": {
-@@ -311,8 +281,7 @@
+@@ -337,19 +306,10 @@
+           "functional_blocks": null,
+           "identifier": "CH-1",
+           "name": "Wippe 1"
+-        },
+-        "CH-2": {
+-          "communication_object_ids": [
+-            "1.1.3/O-3_R-36"
+-          ],
+-          "functional_blocks": null,
+-          "identifier": "CH-2",
+-          "name": "Wippe 1 rechts"
          }
        },
        "communication_object_ids": [
@@ -67,9 +79,25 @@ index 255ab14..c04674e 100644
 -        "1.1.3/O-3_R-36"
 +        "1.1.3/O-1_R-17"
        ],
+       "communication_part_loaded": false,
        "description": "Countertop",
-       "hardware_name": "6125/01 ctrl. el., solo\u00ae stand., 1gang, fl. mtd.",
-@@ -349,8 +318,7 @@
+@@ -362,15 +322,6 @@
+           "name": "Wippe 1",
+           "nodes": [],
+           "type": "Channel"
+-        },
+-        {
+-          "communication_object_ids": [
+-            "1.1.3/O-3_R-36"
+-          ],
+-          "identifier": "CH-2",
+-          "name": "Wippe 1 rechts",
+-          "nodes": [],
+-          "type": "Channel"
+         }
+       ],
+       "hardware_id": "M-0007_H-6125.2F01-0",
+@@ -417,8 +368,7 @@
        "comment": "",
        "communication_object_ids": [
          "1.1.1/O-0_R-16",
