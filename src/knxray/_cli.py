@@ -1,4 +1,5 @@
 import argparse
+import logging
 import sys
 import zipfile
 from pathlib import Path
@@ -23,6 +24,12 @@ def main() -> None:
     setup_p.add_argument("--global", dest="global_flag", action="store_true")
 
     args = parser.parse_args()
+
+    # xknxproject logs each error that it raises,
+    # and the except clause below already reports it.
+    stderr = logging.StreamHandler()
+    stderr.addFilter(lambda record: record.levelno < logging.ERROR)
+    logging.basicConfig(format="%(message)s", handlers=[stderr])
 
     try:
         if args.command == "show":
