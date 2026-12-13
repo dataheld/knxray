@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Inject the git-diff textconv snapshot into README.md."""
 
 import re
@@ -23,9 +22,7 @@ def _extract_snapshot(name: str) -> str:
         sys.exit(f"Snapshot '{name}' not found in {_SNAPSHOTS}")
     raw = match.group(1)
     # syrupy indents every content line with 2 spaces
-    return "\n".join(
-        line[2:] if line.startswith("  ") else line for line in raw.split("\n")
-    ).strip("\n")
+    return "\n".join(line.removeprefix("  ") for line in raw.split("\n")).strip("\n")
 
 
 def main() -> None:

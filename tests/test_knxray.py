@@ -64,7 +64,7 @@ def test_show_valid_json():
 
 def test_show_notice_field():
     data = json.loads(_show(_EXAMPLE))
-    assert "_notice" in data and data["_notice"]
+    assert data.get("_notice")
 
 
 # --- level 1: byte comparison ---
@@ -204,7 +204,9 @@ def test_readme_shows_current_git_diff(git_repo_with_knxproj):
 
 
 def _knxray(*args):
-    return subprocess.run(["knxray", *map(str, args)], capture_output=True, text=True)
+    return subprocess.run(
+        ["knxray", *map(str, args)], check=False, capture_output=True, text=True
+    )
 
 
 def _assert_one_line_error(result):
