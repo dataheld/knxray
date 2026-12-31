@@ -141,6 +141,21 @@ def test_diff_cascade_json_diff_snapshot(snapshot):
 # --- git textconv integration ---
 
 
+@pytest.mark.parametrize(
+    ("initial", "expected"),
+    [
+        ("*.txt text", "*.txt text\n*.knxproj diff=knxray\n"),
+        ("*.knxproj diff=knxray", "*.knxproj diff=knxray"),
+    ],
+)
+def test_setup_without_final_newline(tmp_path, initial, expected):
+    subprocess.run(["git", "init"], cwd=tmp_path, check=True, capture_output=True)
+    attributes = tmp_path / ".gitattributes"
+    attributes.write_text(initial)
+    subprocess.run(["knxray", "setup"], cwd=tmp_path, check=True, capture_output=True)
+    assert attributes.read_text() == expected
+
+
 @pytest.fixture
 def git_repo_with_knxproj(tmp_path):
     subprocess.run(["git", "init"], cwd=tmp_path, check=True, capture_output=True)

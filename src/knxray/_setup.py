@@ -13,15 +13,18 @@ def setup(global_flag: bool = False) -> None:
 
     if not global_flag:
         gitattributes = ".gitattributes"
-        line = "*.knxproj diff=knxray\n"
+        line = "*.knxproj diff=knxray"
         try:
             with open(gitattributes) as f:
-                if line in f.read():
-                    return
+                content = f.read()
         except FileNotFoundError:
-            pass
+            content = ""
+        if line in content.splitlines():
+            return
         with open(gitattributes, "a") as f:
-            f.write(line)
+            if content and not content.endswith("\n"):
+                f.write("\n")
+            f.write(line + "\n")
         print(f"Updated {gitattributes}")
 
     scope_label = "global" if global_flag else "local"
